@@ -9,7 +9,7 @@ my_api_key=os.getenv("GROQ_API_KEY")
 if not my_api_key:
     raise ValueError("API Key is not found!")
 
-clien=Groq(api_key=my_api_key)
+client=Groq(api_key=my_api_key)
 
 model="llama-3.3-70b-versatile"
 role="user"
@@ -24,7 +24,7 @@ for prompt in prompts:
         "content": prompt
     }
     messages=[message]
-    response=clien.chat.completions.create(model=model, messages=messages, max_tokens=5000)
+    response=client.chat.completions.create(model=model, messages=messages, max_tokens=5000)
     usage=response.usage
     print(f"Prompt: {prompt} -->Your token: {usage.prompt_tokens} completion_tokens: {usage.completion_tokens} Finish Reason: {response.choices[0].finish_reason}")
 
